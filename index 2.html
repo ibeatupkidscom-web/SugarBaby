@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUGARB♡BY</title>
+<style>
+:root{--pink:#e8a9c0;--ink:#674958;--muted:#9b7c89;--line:#f2dce5}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:linear-gradient(145deg,#fff8fb,#fceaf1);font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink)}main{max-width:900px;margin:auto}.top,.actions,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.brand{font:30px Georgia;letter-spacing:1px}.brand span{color:white;-webkit-text-stroke:1px #d98ba8}.muted,.small{color:var(--muted);font-size:12px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 7px 22px #d99bb51a}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.v{font-size:22px;font-weight:700;margin-top:8px}.market{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}.price{font-size:30px;font-weight:700;margin:10px 0}.pill{background:#fceaf1;border-radius:99px;padding:7px 10px;font-size:11px}button{border:0;border-radius:99px;padding:10px 15px;background:var(--pink);color:white;font-weight:650}button.secondary{background:white;border:1px solid var(--line);color:var(--ink)}button:disabled{opacity:.4}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:16px;margin:7px 0 10px;color:var(--ink)}label{font-size:12px;color:var(--muted)}.trade{display:grid;grid-template-columns:1fr 1fr;gap:15px}.line{border-top:1px solid #f7eaf0;padding:9px 0;font-size:13px}.green{color:#4e9a79}.red{color:#c46d83}.notice{font-size:12px;line-height:1.5;background:#fff6e9;border:1px solid #f2dfbd;border-radius:12px;padding:11px;color:#82623e}footer{text-align:center;font-size:11px;color:var(--muted);line-height:1.5;margin:20px 0}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.market,.trade{grid-template-columns:1fr}.brand{font-size:25px}}
+</style></head><body><main>
+<div class="top"><div><div class="brand">SUGARB<span>♡</span>BY</div><div class="muted">your little trading diary</div></div><span class="pill" id="connection">connecting…</span></div>
+<h2>your dashboard</h2><p class="muted">practice BTC trading without risking real money.</p>
+<div class="grid">
+<div class="card"><div class="k">paper balance</div><div class="v" id="balance">$1,000.00</div><div class="small">virtual cash available</div></div>
+<div class="card"><div class="k">realized P/L</div><div class="v" id="realized">$0.00</div><div class="small">closed practice trades</div></div>
+<div class="card"><div class="k">unrealized P/L</div><div class="v" id="unrealized">$0.00</div><div class="small">open practice position</div></div>
+<div class="card"><div class="k">win rate</div><div class="v" id="winrate">—</div><div class="small" id="count">0 closed trades</div></div>
+</div>
+<div class="market"><div class="card"><div class="k">BTC / USD live reference price</div><div class="price" id="price">Loading…</div><div class="small" id="updated">Waiting for public market data</div><div class="actions"><button id="refresh">refresh</button><button class="secondary" id="pause">pause updates</button></div></div>
+<div class="card"><div class="k">strategy desk</div><h3>paper mode only</h3><span class="pill">real orders disabled</span><p class="small">No automated strategy is connected. You control each practice trade.</p><div class="line"><span>Leverage</span><b>None</b></div><div class="line"><span>Market</span><b>BTC-USD</b></div></div></div>
+<div class="card"><h3>practice a BTC trade</h3><div class="notice">Simulation only. This does not buy or sell real BTC. A buy opens a simulated long position; closing it calculates the result using the latest displayed price. Fees, spread and slippage are not included.</div>
+<div class="trade"><div><label for="amount">virtual USD amount</label><input id="amount" type="number" min="1" step="1" value="100"><div class="small" id="position">No open position</div></div><div><label>practice actions</label><div class="actions"><button id="buy" disabled>buy BTC</button><button class="secondary" id="sell" disabled>close position</button></div><p class="small" id="message">Waiting for a market price.</p></div></div></div>
+<div class="card"><h3>trade history</h3><div id="history"><div class="line"><span>No practice trades yet</span><span>—</span></div></div><button class="secondary" id="reset">reset paper account</button></div>
+<div class="card"><h3>sugar’s little diary · market activity</h3><div id="activity" class="small">Waiting for first update</div></div>
+<footer>Public Coinbase BTC-USD ticker. Paper simulator only. No exchange account is connected and no real orders can be placed. Results exclude fees and slippage and do not predict future performance.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD'});
+let price=null,last=null,paused=false,account={cash:1000,realized:0,position:null,history:[]};
+try{let s=JSON.parse(localStorage.getItem('sugarbby-paper-v1'));if(s&&typeof s.cash==='number')account=s}catch(e){}
+function save(){localStorage.setItem('sugarbby-paper-v1',JSON.stringify(account))}
+function render(){
+$('balance').textContent=fmt(account.cash);$('realized').textContent=fmt(account.realized);
+let u=account.position&&price?(price-account.position.entry)*account.position.btc:0;$('unrealized').textContent=fmt(u);
+let wins=account.history.filter(t=>t.pnl>0).length;$('winrate').textContent=account.history.length?Math.round(wins/account.history.length*100)+'%':'—';$('count').textContent=account.history.length+' closed trades';
+$('position').textContent=account.position?'Open '+account.position.btc.toFixed(8)+' BTC · entry '+fmt(account.position.entry):'No open position';
+$('buy').disabled=!!account.position||!price;$('sell').disabled=!account.position||!price;
+$('history').innerHTML='';if(!account.history.length){$('history').textContent='No practice trades yet';return}
+account.history.slice(0,10).forEach(t=>{let row=document.createElement('div');row.className='line';let a=document.createElement('span');a.textContent=new Date(t.date).toLocaleString();let b=document.createElement('b');b.className=t.pnl>=0?'green':'red';b.textContent=(t.pnl>=0?'+':'')+fmt(t.pnl);row.append(a,b);$('history').append(row)})
+}
+async function load(){try{let r=await fetch('https://api.exchange.coinbase.com/products/BTC-USD/ticker',{cache:'no-store'});if(!r.ok)throw Error();let d=await r.json(),v=Number(d.price);if(!Number.isFinite(v))throw Error();price=v;$('price').textContent=fmt(v);$('updated').textContent='Updated '+new Date().toLocaleTimeString();$('connection').textContent='market feed connected';if(last!==null&&last!==v){let x=document.createElement('div');x.className='line';x.textContent='BTC moved '+(v>=last?'+':'')+fmt(v-last);$('activity').prepend(x);while($('activity').children.length>5)$('activity').lastChild.remove()}last=v;render();$('message').textContent='Price updated. Ready for a practice trade.'}catch(e){$('connection').textContent='feed unavailable';$('updated').textContent='Try refreshing the hosted page.';$('price').textContent='—';render()}}
+$('buy').onclick=()=>{let n=Number($('amount').value);if(!price||account.position||!Number.isFinite(n)||n<=0||n>account.cash){$('message').textContent='Enter an amount above $0 and within your virtual balance.';return}account.position={entry:price,btc:n/price,cost:n};account.cash-=n;save();render();$('message').textContent='Practice position opened. No real BTC was bought.'};
+$('sell').onclick=()=>{if(!price||!account.position)return;let p=account.position,proceeds=p.btc*price,pnl=proceeds-p.cost;account.cash+=proceeds;account.realized+=pnl;account.history.unshift({date:new Date().toISOString(),pnl});account.position=null;save();render();$('message').textContent='Practice position closed: '+(pnl>=0?'+':'')+fmt(pnl)};
+$('reset').onclick=()=>{if(confirm('Reset virtual balance to $1,000 and erase practice history?')){account={cash:1000,realized:0,position:null,history:[]};save();render();$('message').textContent='Paper account reset.'}};
+$('refresh').onclick=load;$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'resume updates':'pause updates';if(!paused)load()};
+save();render();load();setInterval(()=>{if(!paused)load()},15000);
+</script></body></html>
