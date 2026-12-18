@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8dce9">
+<title>SUGARB♡BY — Trading Dashboard</title>
+<style>
+:root{--bg:#fff7fb;--pink:#f7dce9;--pink2:#f3c5da;--rose:#c76b98;--deep:#934568;--ink:#56394a;--muted:#a77c91;--white:#fff;--line:#f0d7e3;--green:#4c9878;--red:#bd6680;--shadow:0 12px 35px rgba(177,105,143,.11)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff8fc,#fceaf2 55%,#fff7fb);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:26px 20px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:13px}.mark{width:48px;height:48px;border-radius:17px;background:linear-gradient(145deg,#f6cadd,#e9a9c7);display:grid;place-items:center;color:white;font-size:27px;box-shadow:var(--shadow)}
+h1{font-family:Georgia,serif;font-size:29px;letter-spacing:1px;color:#a84f7b;margin:0}.sub{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.status{background:#f1fbf5;color:#43896a;border:1px solid #d9efdf;padding:9px 13px;border-radius:99px;font-size:12px;font-weight:700}
+.welcome{background:linear-gradient(115deg,#f6d5e4,#fceaf2);border:1px solid #f1d1df;border-radius:25px;padding:22px 24px;margin-bottom:18px;box-shadow:var(--shadow)}
+.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#a75d80;font-weight:700}.welcome h2{font:26px Georgia,serif;color:#914768;margin:9px 0 5px}.welcome p{margin:0;color:#a56d88;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.card{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:21px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.metric-label{font-size:12px;color:var(--muted);font-weight:600}.metric{font:27px Georgia,serif;color:#a84f7b;margin:9px 0 4px}.hint{font-size:11px;color:#b58ba0}.positive{color:var(--green)}.negative{color:var(--red)}
+.layout{display:grid;grid-template-columns:1.25fr .85fr;gap:16px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section-title h3{font:19px Georgia,serif;color:#9d4c73;margin:0}.pill{font-size:10px;padding:6px 9px;border-radius:99px;background:#fceaf2;color:#a6537e;font-weight:700}
+.price{font:30px Georgia,serif;color:#8f456a;margin:8px 0}.muted{font-size:12px;color:var(--muted)}.chart{height:125px;width:100%;display:block;margin:12px 0}.market-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#fff5f9;border-radius:13px;padding:10px}.stat b{display:block;font-size:13px;color:#925071;margin-top:5px}.stat span{font-size:10px;color:var(--muted)}
+.feed{display:grid;gap:12px}.event{display:flex;gap:10px;align-items:flex-start}.dot{width:28px;height:28px;flex:none;border-radius:10px;background:#fbe5ef;color:#b45d86;display:grid;place-items:center}.event b{font-size:12px;color:#8f4d6c}.event p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.4}.time{margin-left:auto;font-size:10px;color:#bd98aa;white-space:nowrap}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:700;font-size:12px;cursor:pointer}.primary{background:#c66e98;color:white;box-shadow:0 6px 15px #e8bfd2}.secondary{background:#fbe7f0;color:#a5527c}.btn:focus{outline:3px solid #e9b5ce}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:#b1859b;font-weight:600;padding:10px 6px;border-bottom:1px solid var(--line)}.table td{padding:12px 6px;border-bottom:1px solid #f8eaf0}.empty{text-align:center;color:#b58ba0;padding:22px 5px}
+.notice{font-size:11px;line-height:1.5;color:#a67c90;background:#fff1f7;border:1px solid #f2dbe6;border-radius:15px;padding:12px 14px;margin-top:16px}
+footer{text-align:center;font:13px Georgia,serif;color:#bd7f9d;margin-top:22px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.wrap{padding:18px 13px 35px}.welcome h2{font-size:22px}.metric{font-size:24px}}
+@media(max-width:380px){.status{font-size:10px;padding:7px 9px}.metric{font-size:21px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="mark">♡</div><div><h1>SUGARB♡BY</h1><div class="sub">your personal trading diary</div></div></div>
+  <div class="status">● DEMO MODE</div>
+</header>
+<section class="welcome">
+  <div class="eyebrow">♡ hello, gorgeous</div>
+  <h2>Your little trading corner</h2>
+  <p>A pretty dashboard for serious market decisions. No real trades are being placed.</p>
+</section>
+<section class="grid">
+  <div class="card"><div class="metric-label">♡ Total earnings</div><div class="metric positive" id="earn">$124.80</div><div class="hint">Demo results only</div></div>
+  <div class="card"><div class="metric-label">♡ Total losses</div><div class="metric negative" id="loss">$32.40</div><div class="hint">Demo results only</div></div>
+  <div class="card"><div class="metric-label">♡ Net profit</div><div class="metric positive" id="net">+$92.40</div><div class="hint">Earnings minus losses</div></div>
+  <div class="card"><div class="metric-label">♡ Win rate</div><div class="metric" id="win">68.5%</div><div class="hint">Winning trades ÷ closed trades</div></div>
+</section>
+<div class="layout">
+  <div class="card">
+    <div class="section-title"><h3>♡ The market right now</h3><span class="pill" id="marketState">DEMO FEED</span></div>
+    <div class="muted">BTC / USD · sample display</div><div class="price" id="btc">$67,420.50</div>
+    <div class="muted" id="marketNote">Connect a market-data provider to show live prices.</div>
+    <svg class="chart" viewBox="0 0 600 125" preserveAspectRatio="none" aria-label="Illustrative sample price line">
+      <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8a9c7" stop-opacity=".35"/><stop offset="1" stop-color="#e8a9c7" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 92 C35 82 45 95 80 70 S130 78 160 60 S210 83 245 52 S300 68 335 40 S390 59 420 34 S475 51 510 22 S560 42 600 12 L600 125 L0 125Z" fill="url(#fill)"/>
+      <path d="M0 92 C35 82 45 95 80 70 S130 78 160 60 S210 83 245 52 S300 68 335 40 S390 59 420 34 S475 51 510 22 S560 42 600 12" fill="none" stroke="#c66e98" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="market-stats">
+      <div class="stat"><span>Market mood</span><b>Awaiting data</b></div>
+      <div class="stat"><span>Volatility</span><b>Not measured</b></div>
+      <div class="stat"><span>Volume</span><b>Not connected</b></div>
+    </div>
+    <div class="controls"><button class="btn primary" id="refresh">Refresh demo view</button><button class="btn secondary" id="pause">Pause updates</button></div>
+  </div>
+  <div class="card">
+    <div class="section-title"><h3>♡ Sugar's little diary</h3><span class="pill">ACTIVITY</span></div>
+    <div class="feed" id="feed">
+      <div class="event"><div class="dot">♡</div><div><b>Dashboard opened</b><p>Welcome to your SUGARB♡BY demo.</p></div><span class="time">now</span></div>
+      <div class="event"><div class="dot">✧</div><div><b>Market feed not connected</b><p>No live prices or trading signals are being received.</p></div><span class="time">now</span></div>
+      <div class="event"><div class="dot">♧</div><div><b>Paper trading only</b><p>No exchange account or real-money orders are connected.</p></div><span class="time">now</span></div>
+    </div>
+  </div>
+</div>
+<div class="card" style="margin-top:16px">
+  <div class="section-title"><h3>♡ Recent trades</h3><span class="pill">PAPER TRADING</span></div>
+  <table class="table"><thead><tr><th>Asset</th><th>Action</th><th>Strategy</th><th>Result</th></tr></thead><tbody><tr><td colspan="4" class="empty">No trades yet. Your trade history will appear here once paper trading is implemented.</td></tr></tbody></table>
+</div>
+<div class="notice"><b>Little safety note:</b> This is a visual prototype with fictional sample figures. It does not connect to live market data, calculate a real win rate, give trading advice, or place orders. The next build stage is adding a verified market-data feed and a paper-trading engine with risk limits.</div>
+<footer>made with ♡ for your future empire</footer>
+</div>
+<script>
+const feed=document.getElementById('feed');
+let paused=false;
+document.getElementById('pause').addEventListener('click',e=>{paused=!paused;e.target.textContent=paused?'Resume updates':'Pause updates';addEvent(paused?'Demo updates paused':'Demo updates resumed','This only controls the sample dashboard.');});
+document.getElementById('refresh').addEventListener('click',()=>{if(!paused)addEvent('Demo view refreshed','The sample dashboard refreshed. Live market data is not connected.');});
+function addEvent(title,detail){const el=document.createElement('div');el.className='event';const icon=document.createElement('div');icon.className='dot';icon.textContent='♡';const body=document.createElement('div');const b=document.createElement('b');b.textContent=title;const p=document.createElement('p');p.textContent=detail;body.append(b,p);const time=document.createElement('span');time.className='time';time.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});el.append(icon,body,time);feed.prepend(el);}
+</script>
+</body></html>
